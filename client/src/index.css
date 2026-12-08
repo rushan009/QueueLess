@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-brand: #0F766E;
+  --color-brand-hover: #115E59;
+  --color-brand-fg: #FFFFFF;
+  --color-waiting-bg: #EFF6FF;
+  --color-waiting-text: #1D4ED8;
+  --color-called-bg: #ECFDF5;
+  --color-called-text: #047857;
+  --color-priority-bg: #FFFBEB;
+  --color-priority-text: #B45309;
+  --color-danger: #B91C1C;
+  --color-stepnum: #CBD5E1;
+  --shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(15, 23, 42, 0.10);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+.ql-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 400px) {
+  .ql-container {
+    padding-inline: 24px;
+  }
+}
+
+.type-display {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.type-h2 {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.type-body {
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 56ch;
+}
+
+.type-eyebrow {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.tabular-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Color-shifting accent phrases */
+.accent {
+  background: linear-gradient(90deg, #0F766E, #0E7490, #047857, #0F766E);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shift 8s ease-in-out infinite;
+}
+
+@keyframes shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Staggered entrance via IntersectionObserver */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Live dot 2s pulse ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.live-dot-ring {
+  animation: pulse-ring 2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+/* Live queue preview row enter animation (400ms translateY + fade) */
+@keyframes ql-row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ql-row-enter {
+  animation: ql-row-enter 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Auth form cross-fade (200ms) */
+@keyframes ql-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ql-crossfade {
+  animation: ql-crossfade 200ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--color-brand);
+    animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .live-dot-ring {
+    animation: none;
+    display: none;
+  }
+
+  .ql-row-enter,
+  .ql-crossfade,
+  .animate-spin {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
